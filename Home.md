@@ -1,6 +1,6 @@
 #Xbox Controller Inteface API
 
-Wiki of usage and `xbox-controler-node` events
+Wiki of usage and `xbox-controller-node` events
 
 ```javascript
 var xbox = require('xbox-controller-node');
