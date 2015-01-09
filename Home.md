@@ -9,6 +9,12 @@ var xbox = require('xbox-controller-node');
 ###xbox.configure();
 - This will launch a server page on browser to you configure your controller. The page will be available on http://localhost:3000.
 
+###xbox.listHIDDevices();
+- List all HID devices connected in your computer.
+
+###xbox.CreateController(HIDInfo);
+- Try to create another `xbox-controller-node` with the passed HIDInfo configs.
+
 ##Events
 
 ###Event: "a"
