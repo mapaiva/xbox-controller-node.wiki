@@ -37,16 +37,6 @@ This method will list all HID devices connected in your computer. The return of 
 
 ```bash
 [{ vendorId: 1118,
-    productId: 1970,
-    path: '\\\\?\\hid#vid_045e&pid_07b2&mi_02&col01#8&173ae064&0&0000#{4d1e55b2-
-f16f-11cf-88cb-001111000030}',
-    manufacturer: '',
-    product: '',
-    release: 1796,
-    interface: 2,
-    usagePage: 12,
-    usage: 1 },
-  { vendorId: 1118,
     productId: 673,
     path: '\\\\?\\hid#vid_045e&pid_02a1&ig_00#7&1e27c39e&0&0000#{4d1e55b2-f16f-1
 1cf-88cb-001111000030}',
@@ -83,4 +73,32 @@ Try to run the `customXbox.configure()` and repair if the buttons commands are c
 
 A HID device send a Buffer data. But what is that? *"A Buffer is similar to an array of integers but corresponds to a raw memory allocation outside the V8 heap"*. See the complete [Buffer documentation](http://nodejs.org/api/buffer.html#buffer_buffer).
 
-So if you are not reciving data on config page probably the collums "blocks" analized are wrong. For patthern the block for direcinal buttons (up, down, left) is 
+So if you are not reciving data on config page probably the collumns "blocks" analized are wrong. For patthern the block for direcinal buttons (up, down, left) is **11** and the control buttons (a, b, rb, start) is **10**.
+
+```javascript
+var xbox = require('../lib/xbox-controller');
+
+var customXbox = xbox.CreateController({
+  product: 'Xbox'
+});
+
+customXbox.HIDController.on('data', function (data) {
+  console.log(data);
+});
+```
+
+This code event will listen any data send by the controller and log it. Analize wath collumn "block" change when you press each group of buttons. If the collumns was diferents change it in the contructor of your custom xbox controller config.
+
+```javascript
+var xbox = require('../lib/xbox-controller');
+
+var customXbox = xbox.CreateController({
+  product: 'Xbox',
+  config: {
+    controlBtnsBlock: 9,
+    directionalBtnsBlock: 4
+  }
+});
+```
+
+After this, run the `configure()` method to customize your Interface. See the Conguration steps
