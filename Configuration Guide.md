@@ -15,12 +15,12 @@ The configuration is very simple. Just click on any box and hold the corresponde
 
 If you connect your xbox controller and interface does not recognize it, or on the configuration page you press the buttons and no command is sent, see the [Parametrization steps](https://github.com/mapaiva/xbox-controller-node/wiki/Configuration-Guide#parametriation).
 
-##Parametriation
+##Parametrization
 If you connect your xbox controller and even this had an
 ```bash
 Error: Xbox controller not found
 ``` 
-or on config page no commands are sent, you can parametrizate your Xbox Controller Interface using the constructor [`CreateController(HIDInfo)`](https://github.com/mapaiva/xbox-controller-node/wiki#xboxcreatecontrollerhidinfo).
+or on config page no commands are sent, you can parameterize your Xbox Controller Interface using the constructor [`CreateController(HIDInfo)`](https://github.com/mapaiva/xbox-controller-node/wiki#xboxcreatecontrollerhidinfo).
 
 ###Find your controller
 `xbox-controller-node` use `node-hid` to recive the controller data and emit it in events. `node-hid` is a interface to access USB HID devices build on Nodejs. Read more about [node-hid](https://github.com/node-hid/node-hid).
