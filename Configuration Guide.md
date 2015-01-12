@@ -25,7 +25,7 @@ or on config page no commands are sent, you can parameterize your Xbox Controlle
 ###Find your controller
 `xbox-controller-node` use `node-hid` to recive the controller data and emit it in events. `node-hid` is a interface to access USB HID devices build on Nodejs. Read more about [node-hid](https://github.com/node-hid/node-hid).
 
-`xbox-controller-node` uses the HID **product** name to find you controller.
+`xbox-controller-node` uses the HID **product** name to find your controller.
 
 ```javascript
 var xbox = require('../lib/xbox-controller');
