@@ -13,19 +13,19 @@ This will launch a server page on browser to you configure your controller. The 
 
 The configuration is very simple. Just click on any box and hold the correspondent button until the box lose focus. After all boxes filled click on "Save configuration" and it's done. Just restart your application and now your config is active.
 
-If you connect your xbox controller and the interface not recognize then or on config page you press the buttons and anyone command is send see the Parametrization steps.
+If you connect your xbox controller and interface does not recognize it, or on the configuration page you press the buttons and no command is sent, see the [Parametrization steps](https://github.com/mapaiva/xbox-controller-node/wiki/Configuration-Guide#parametriation).
 
 ##Parametriation
-If you connect your xbox controller and even this have a
+If you connect your xbox controller and even this had an
 ```bash
 Error: Xbox controller not found
 ``` 
-or on config page anyone commands is send, you can parametrizate your Xbox Controller Interface using the constructor [`CreateController(HIDInfo)`](https://github.com/mapaiva/xbox-controller-node/wiki#xboxcreatecontrollerhidinfo).
+or on config page no commands are sent, you can parametrizate your Xbox Controller Interface using the constructor [`CreateController(HIDInfo)`](https://github.com/mapaiva/xbox-controller-node/wiki#xboxcreatecontrollerhidinfo).
 
 ###Find your controller
-`xbox-controller-node` use `node-hid` to recive the controller data and emit it in events. `node-hid` is a interface to access USB HID devices build on Nodejs. Read more aboud [node-hid](https://github.com/node-hid/node-hid).
+`xbox-controller-node` use `node-hid` to recive the controller data and emit it in events. `node-hid` is a interface to access USB HID devices build on Nodejs. Read more about [node-hid](https://github.com/node-hid/node-hid).
 
-`xbox-controller-node` use the HID **product** name to find you controller.
+`xbox-controller-node` uses the HID **product** name to find you controller.
 
 ```javascript
 var xbox = require('../lib/xbox-controller');
@@ -57,7 +57,7 @@ f16f-11cf-88cb-001111000030}',
     usage: 1 }]
 ```
 
-For patthern the keyword to find a Xbox controller is **controller**. So, the example controller is finded whit no problems. If you controller is not finded you can use a constructor passing the product name as a parameter.
+By default the keyword to find a Xbox controller is **controller**. So, the example controller is found with no problems. If you controller is not found you can use a constructor passing the product name as parameter.
 
 ```javascript
 var xbox = require('../lib/xbox-controller');
@@ -67,13 +67,13 @@ var customXbox = xbox.CreateController({
 });
 ```
 
-Try to run the `customXbox.configure()` and repair if the buttons commands are coming. If don´t you will have to parametrizate the buffer blocks of your controller.
+Try to run the `customXbox.configure()` and take a look if the button commands are coming. If don´t you will have to parameterize the Buffer blocks of your controller.
 
-###Parametrizate buffer blocks
+###Parameterize Buffer blocks
 
 A HID device send a Buffer data. But what is that? *"A Buffer is similar to an array of integers but corresponds to a raw memory allocation outside the V8 heap"*. See the complete [Buffer documentation](http://nodejs.org/api/buffer.html#buffer_buffer).
 
-So if you are not reciving data on config page probably the collumns "blocks" analized are wrong. For patthern the block for direcinal buttons (up, down, left) is **11** and the control buttons (a, b, rb, start) is **10**.
+So if you are not receiving data on config page probably the columns "blocks" analized are wrong. By default the block for direcional buttons (up, down, left) is **11** and the control buttons (a, b, rb, start) is **10**.
 
 ```javascript
 var xbox = require('../lib/xbox-controller');
@@ -87,7 +87,7 @@ customXbox.HIDController.on('data', function (data) {
 });
 ```
 
-This code event will listen any data send by the controller and log it. Analize wath collumn "block" change when you press each group of buttons. If the collumns was diferents change it in the contructor of your custom xbox controller config.
+The data event will listen any data sent by the controller and log it. Analize which column "block" change when you press each group of buttons. If the columns was different change it in the constructor of your custom xbox controller config.
 
 ```javascript
 var xbox = require('../lib/xbox-controller');
@@ -101,4 +101,4 @@ var customXbox = xbox.CreateController({
 });
 ```
 
-After this, run the `configure()` method to customize your Interface. See the Conguration steps
+After this, run the `configure()` method to customize your Interface. See the [Conguration steps](https://github.com/mapaiva/xbox-controller-node/wiki/Configuration-Guide#configuration).
