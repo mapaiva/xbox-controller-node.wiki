@@ -57,7 +57,7 @@ f16f-11cf-88cb-001111000030}',
     usage: 1 }]
 ```
 
-By default the keyword to find a Xbox controller is **controller**. So, the example controller is found with no problems. If you controller is not found you can use a constructor passing the product name as parameter.
+By default the keyword to find a Xbox controller is **controller**. So, the example controller is found with no problems. If your controller was not found you can use a constructor passing the product name as parameter.
 
 ```javascript
 var xbox = require('../lib/xbox-controller');
@@ -87,7 +87,7 @@ customXbox.HIDController.on('data', function (data) {
 });
 ```
 
-The data event will listen any data sent by the controller and log it. Analize which column "block" change when you press each group of buttons. If the columns was different change it in the constructor of your custom xbox controller config.
+The data event will listen any data sent by the controller and log it. Analize which column "block" change when you press each group of buttons. If the columns are different change them in the constructor of your custom xbox controller config.
 
 ```javascript
 var xbox = require('../lib/xbox-controller');
