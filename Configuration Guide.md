@@ -28,7 +28,7 @@ or on config page no commands are sent, you can parameterize your Xbox Controlle
 `xbox-controller-node` uses the HID **product** name to find your controller.
 
 ```javascript
-var xbox = require('../lib/xbox-controller');
+var xbox = require('xbox-controller-node');
 
 xbox.listHIDDevices();
 ```
@@ -60,7 +60,7 @@ f16f-11cf-88cb-001111000030}',
 By default the keyword to find a Xbox controller is **controller**. So, the example controller is found with no problems. If your controller was not found you can use a constructor passing the product name as parameter.
 
 ```javascript
-var xbox = require('../lib/xbox-controller');
+var xbox = require('xbox-controller-node');
 
 var customXbox = xbox.CreateController({
   product: 'Xbox'
@@ -76,7 +76,7 @@ A HID device send a Buffer data. But what is that? *"A Buffer is similar to an a
 So if you are not receiving data on config page probably the columns "blocks" analized are wrong. By default the block for direcional buttons (up, down, left) is **11** and the control buttons (a, b, rb, start) is **10**.
 
 ```javascript
-var xbox = require('../lib/xbox-controller');
+var xbox = require('xbox-controller-node');
 
 var customXbox = xbox.CreateController({
   product: 'Xbox'
@@ -90,7 +90,7 @@ customXbox.HIDController.on('data', function (data) {
 The data event will listen any data sent by the controller and log it. Analize which column "block" change when you press each group of buttons. If the columns are different change them in the constructor of your custom xbox controller config.
 
 ```javascript
-var xbox = require('../lib/xbox-controller');
+var xbox = require('xbox-controller-node');
 
 var customXbox = xbox.CreateController({
   product: 'Xbox',
