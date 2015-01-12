@@ -13,7 +13,7 @@ This will launch a server page on browser to you configure your controller. The 
 
 The configuration is very simple. Just click on any box and hold the correspondent button until the box lose focus. After all boxes filled click on "Save configuration" and it's done. Just restart your application and now your config is active.
 
-If you connect your xbox controller and interface does not recognize it, or on the configuration page you press the buttons and no command is sent, see the [Parametrization steps](https://github.com/mapaiva/xbox-controller-node/wiki/Configuration-Guide#parametriation).
+If you connect your xbox controller and the interface does not recognize it, or on the configuration page you press the buttons and no command is sent, see the [Parametrization steps](https://github.com/mapaiva/xbox-controller-node/wiki/Configuration-Guide#parametriation).
 
 ##Parametrization
 If you connect your xbox controller and even this had an
