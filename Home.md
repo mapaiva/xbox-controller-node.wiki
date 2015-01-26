@@ -148,4 +148,78 @@ xbox.on('leftstickpress', function () {
 xbox.on('rightstickpress', function () {
   console.log('[RIGHTSTICK] button press');
 });
+
+/* none events examples */
+
+xbox.on('a:none', function () {
+  console.log('The [A] button is released');
+});
+
+xbox.on('b:none', function () {
+  console.log('The [B] button is released');
+});
+
+xbox.on('y:none', function () {
+  console.log('The [Y] button is released');
+});
+
+xbox.on('x:none', function () {
+  console.log('The [X] button is released');
+});
+
+xbox.on('rb:none', function () {
+  console.log('The [RB] button is released');
+});
+
+xbox.on('lb:none', function () {
+  console.log('The [LB] button is released');
+});
+
+xbox.on('start:none', function () {
+  console.log('The [Start] button is released');
+});
+
+xbox.on('select:none', function () {
+  console.log('The [Select] button is released');
+});
+
+xbox.on('up:none', function () {
+  console.log('The [UP] button is released');
+});
+
+xbox.on('down:none', function () {
+  console.log('The [DOWN] button is released');
+});
+
+xbox.on('left:none', function () {
+  console.log('The [LEFT] button is released');
+});
+
+xbox.on('right:none', function () {
+  console.log('The [RIGHT] button is released');
+});
+
+xbox.on('upright:none', function () {
+  console.log('The [UPRIGHT] buttons combination is released');
+});
+
+xbox.on('upleft:none', function () {
+  console.log('The [UPLEFT] buttons combination is released');
+});
+
+xbox.on('downright:none', function () {
+  console.log('The [DOWNRIGHT] buttons combination is released');
+});
+
+xbox.on('downleft:none', function () {
+  console.log('The [DOWNLEFT] buttons combination is released');
+});
+
+xbox.on('leftstickpress:none', function () {
+  console.log('The [LEFTSTICK] button is released');
+});
+
+xbox.on('rightstickpress:none', function () {
+  console.log('The [RIGHTSTICK] button is released');
+});
 ```
