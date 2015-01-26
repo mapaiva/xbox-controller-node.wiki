@@ -71,6 +71,9 @@ Fire when the `leftstick` button is pressed
 ###Event: "rightstickpress"
 Fire when the `rightstick` button is pressed
 
+###Events: "[button]:none"
+Fire to all buttons that was not pressed. Can be used to control the release event of a button
+
 ##Events usage
 
 ```javascript
