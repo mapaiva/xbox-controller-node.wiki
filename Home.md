@@ -109,6 +109,8 @@ Fire to all buttons and events that was not pressed or actived. Can be used to c
 ##Events usage
 
 ```javascript
+/* Button events */
+
 xbox.on('a', function () {
   console.log('[A] button press');
 });
@@ -181,50 +183,49 @@ xbox.on('rightstickpress', function () {
   console.log('[RIGHTSTICK] button press');
 });
 
-//Sticks events
+/* Stick events */
 
 xbox.on('leftstickLeft', function () {
-  console.log('Moving LEFT');
+  console.log('Moving [LEFTSTICK] LEFT');
 });
 
 xbox.on('leftstickRight', function () {
-  console.log('Moving RIGHT');
+  console.log('Moving [LEFTSTICK] RIGHT');
 });
 
 xbox.on('leftstickDown', function () {
-  console.log('Moving DOWN');
+  console.log('Moving [LEFTSTICK] DOWN');
 });
 
 xbox.on('leftstickUp', function () {
-  console.log('Moving UP');
+  console.log('Moving [LEFTSTICK] UP');
 });
 
 xbox.on('leftstickMove', function (position) {
-  console.log(position);
+  console.log('[LEFTSTICK] position:', position);
 });
 
-
 xbox.on('rightstickLeft', function () {
-  console.log('moving left');
+  console.log('Moving [RIGHTSTICK] LEFT');
 });
 
 xbox.on('rightstickRight', function () {
-  console.log('moving right');
+  console.log('Moving [RIGHTSTICK] RIGHT');
 });
 
 xbox.on('rightstickDown', function () {
-  console.log('moving down');
+  console.log('Moving [RIGHTSTICK] DOWN');
 });
 
 xbox.on('rightstickUp', function () {
-  console.log('moving up');
+  console.log('Moving [RIGHTSTICK] UP');
 });
 
 xbox.on('rightstickMove', function (position) {
-  console.log(position);
+  console.log('[RIGHTSTICK] position:', position);
 });
 
-/* none events examples */
+/* Buttons none events */
 
 xbox.on('a:none', function () {
   console.log('The [A] button is released');
@@ -298,36 +299,37 @@ xbox.on('rightstickpress:none', function () {
   console.log('The [RIGHTSTICK] button is released');
 });
 
-//Stick events:none
+/* Sticks none events */
 
-xbox.on('rightstickLeft:none', function () {
-  console.log('moving left');
-});
-
-xbox.on('rightstickRight:none', function () {
-  console.log('moving right');
-});
-
-xbox.on('rightstickDown:none', function () {
-  console.log('moving down');
-});
-
-xbox.on('rightstickUp:none', function () {
-  console.log('moving up');
-});
 xbox.on('leftstickLeft:none', function () {
-  console.log('Moving LEFT');
+  console.log('Not moving [LEFTSTICK] LEFT');
 });
 
 xbox.on('leftstickRight:none', function () {
-  console.log('Moving RIGHT');
+  console.log('Not moving [LEFTSTICK] RIGHT');
 });
 
 xbox.on('leftstickDown:none', function () {
-  console.log('Moving DOWN');
+  console.log('Not moving [LEFTSTICK] DOWN');
 });
 
 xbox.on('leftstickUp:none', function () {
-  console.log('Moving UP');
+  console.log('Not moving [LEFTSTICK] UP');
+});
+
+xbox.on('rightstickLeft:none', function () {
+  console.log('Not moving [RIGHTSTICK] LEFT');
+});
+
+xbox.on('rightstickRight:none', function () {
+  console.log('Not moving [RIGHTSTICK] RIGHT');
+});
+
+xbox.on('rightstickDown:none', function () {
+  console.log('Not moving [RIGHTSTICK] DOWN');
+});
+
+xbox.on('rightstickUp:none', function () {
+  console.log('Not moving [RIGHTSTICK] UP');
 });
 ```
