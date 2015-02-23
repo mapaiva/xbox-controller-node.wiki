@@ -15,7 +15,7 @@ var xbox = require('xbox-controller-node');
 ###xbox.CreateController(HIDInfo);
 - Try to create another `xbox-controller-node` with the passed HIDInfo configs.
 
-##Events
+##Button events
 
 ###Event: "a"
 Fire when the `a` button is pressed
@@ -66,13 +66,45 @@ Fire when the `downright` buttons combination is pressed
 Fire when the `downleft` buttons combination is pressed
 
 ###Event: "leftstickpress"
-Fire when the `leftstick` button is pressed
+Fire when the `left stick` button is pressed
 
 ###Event: "rightstickpress"
-Fire when the `rightstick` button is pressed
+Fire when the `right stick` button is pressed
 
-###Events: "[button]:none"
-Fire to all buttons that was not pressed. Can be used to control the release event of a button
+##Stick events
+
+###Event: "leftstickLeft"
+Fire when the `left stick` is moved to left
+
+###Event: "leftstickRight"
+Fire when the `left stick` is moved to right
+
+###Event: "leftstickDown"
+Fire when the `left stick` is moved to down
+
+###Event: "leftstickUp"
+Fire when the `left stick` is moved to up
+
+###Event: "leftstickMove" : position
+Fire when the `left stick` is moved to any position. Return a object containing the `x` and `y` coordinates
+
+###Event: "rightstickLeft"
+Fire when the `right stick` is moved to left
+
+###Event: "rightstickRight"
+Fire when the `right stick` is moved to right
+
+###Event: "rightstickDown"
+Fire when the `right stick` is moved to down
+
+###Event: "rightstickUp"
+Fire when the `right stick` is moved to up
+
+###Event: "rightstickMove" : position
+Fire when the `right stick` is moved to any position. Return a object containing the `x` and `y` coordinates
+
+##Events: "[button]:none"
+Fire to all buttons and events that was not pressed or actived. Can be used to control the release event of a button or a change state of a stick 
 
 ##Events usage
 
@@ -149,6 +181,49 @@ xbox.on('rightstickpress', function () {
   console.log('[RIGHTSTICK] button press');
 });
 
+//Sticks events
+
+xbox.on('leftstickLeft', function () {
+  console.log('Moving LEFT');
+});
+
+xbox.on('leftstickRight', function () {
+  console.log('Moving RIGHT');
+});
+
+xbox.on('leftstickDown', function () {
+  console.log('Moving DOWN');
+});
+
+xbox.on('leftstickUp', function () {
+  console.log('Moving UP');
+});
+
+xbox.on('leftstickMove', function (position) {
+  console.log(position);
+});
+
+
+xbox.on('rightstickLeft', function () {
+  console.log('moving left');
+});
+
+xbox.on('rightstickRight', function () {
+  console.log('moving right');
+});
+
+xbox.on('rightstickDown', function () {
+  console.log('moving down');
+});
+
+xbox.on('rightstickUp', function () {
+  console.log('moving up');
+});
+
+xbox.on('rightstickMove', function (position) {
+  console.log(position);
+});
+
 /* none events examples */
 
 xbox.on('a:none', function () {
@@ -221,5 +296,38 @@ xbox.on('leftstickpress:none', function () {
 
 xbox.on('rightstickpress:none', function () {
   console.log('The [RIGHTSTICK] button is released');
+});
+
+//Stick events:none
+
+xbox.on('rightstickLeft:none', function () {
+  console.log('moving left');
+});
+
+xbox.on('rightstickRight:none', function () {
+  console.log('moving right');
+});
+
+xbox.on('rightstickDown:none', function () {
+  console.log('moving down');
+});
+
+xbox.on('rightstickUp:none', function () {
+  console.log('moving up');
+});
+xbox.on('leftstickLeft:none', function () {
+  console.log('Moving LEFT');
+});
+
+xbox.on('leftstickRight:none', function () {
+  console.log('Moving RIGHT');
+});
+
+xbox.on('leftstickDown:none', function () {
+  console.log('Moving DOWN');
+});
+
+xbox.on('leftstickUp:none', function () {
+  console.log('Moving UP');
 });
 ```
