@@ -38,8 +38,8 @@ Fire when the `lb` button lb pressed
 ###Event: "start"
 Fire when the `start` button is pressed
 
-###Event: "select"
-Fire when the `select` button is pressed
+###Event: "back"
+Fire when the `back` button is pressed
 
 ###Event: "up"
 Fire when the `up` button is pressed
@@ -139,8 +139,8 @@ xbox.on('start', function () {
   console.log('[Start] button press');
 });
 
-xbox.on('select', function () {
-  console.log('[Select] button press');
+xbox.on('back', function () {
+  console.log('[Back] button press');
 });
 
 xbox.on('up', function () {
@@ -255,8 +255,8 @@ xbox.on('start:none', function () {
   console.log('The [Start] button is released');
 });
 
-xbox.on('select:none', function () {
-  console.log('The [Select] button is released');
+xbox.on('back:none', function () {
+  console.log('The [Back] button is released');
 });
 
 xbox.on('up:none', function () {
