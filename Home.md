@@ -41,6 +41,9 @@ Fire when the `start` button is pressed
 ###Event: "back"
 Fire when the `back` button is pressed
 
+###Event: "xboxButton" **(Only works on linux)**
+Fire when the `xbox` button is pressed
+
 ###Event: "up"
 Fire when the `up` button is pressed
 
@@ -137,6 +140,11 @@ xbox.on('lb', function () {
 
 xbox.on('start', function () {
   console.log('[Start] button press');
+});
+
+//This event is only avaliable on linux
+xbox.on('xboxButton', function () {
+  console.log('[Xbox] button press');
 });
 
 xbox.on('back', function () {
@@ -253,6 +261,11 @@ xbox.on('lb:none', function () {
 
 xbox.on('start:none', function () {
   console.log('The [Start] button is released');
+});
+
+//This event is only avaliable on linux
+xbox.on('xboxButton:none', function () {
+  console.log('[Xbox] button is released');
 });
 
 xbox.on('back:none', function () {
