@@ -41,7 +41,7 @@ Fire when the `start` button is pressed
 ###Event: "back"
 Fire when the `back` button is pressed
 
-###Event: "xboxButton" **(Only works on linux)**
+###Event: "xboxButton" **(Only avaliable on linux)**
 Fire when the `xbox` button is pressed
 
 ###Event: "up"
