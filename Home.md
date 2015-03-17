@@ -106,8 +106,11 @@ Fire when the `right stick` is moved to up
 ###Event: "rightstickMove" : position
 Fire when the `right stick` is moved to any position. Return a object containing the `x` and `y` coordinates
 
+##Events: "[button]:release"
+Fire just when the button is released
+
 ##Events: "[button]:none"
-Fire to all buttons and events that was not pressed or actived. Can be used to control the release event of a button or a change state of a stick 
+Fire to all buttons and events that was not pressed or actived
 
 ##Events usage
 
@@ -233,6 +236,85 @@ xbox.on('rightstickMove', function (position) {
   console.log('[RIGHTSTICK] position:', position);
 });
 
+/* Buttons release events */
+
+xbox.on('a:release', function () {
+  console.log('[A] button release');
+});
+
+xbox.on('b:release', function () {
+  console.log('[B] button release');
+});
+
+xbox.on('y:release', function () {
+  console.log('[Y] button release');
+});
+
+xbox.on('x:release', function () {
+  console.log('[X] button release');
+});
+
+xbox.on('rb:release', function () {
+  console.log('[RB] button release');
+});
+
+xbox.on('lb:release', function () {
+  console.log('[LB] button release');
+});
+
+xbox.on('start:release', function () {
+  console.log('[START] button release');
+});
+
+//This event is only avaliable on linux
+xbox.on('xboxButton:release', function () {
+  console.log('[Xbox] button release');
+});
+
+xbox.on('back:release', function () {
+  console.log('[BACK] button release');
+});
+
+xbox.on('up:release', function () {
+  console.log('[UP] button release');
+});
+
+xbox.on('down:release', function () {
+  console.log('[DOWN] button release');
+});
+
+xbox.on('left:release', function () {
+  console.log('[LEFT] button release');
+});
+
+xbox.on('right:release', function () {
+  console.log('[RIGHT] button release');
+});
+
+xbox.on('upright:release', function () {
+  console.log('[UPRIGHT] buttons combination release');
+});
+
+xbox.on('upleft:release', function () {
+  console.log('[UPLEFT] buttons combination release');
+});
+
+xbox.on('downright:release', function () {
+  console.log('[DOWNRIGHT] buttons combination release');
+});
+
+xbox.on('downleft:release', function () {
+  console.log('[DOWNLEFT] buttons combination release');
+});
+
+xbox.on('leftstickpress:release', function () {
+  console.log('[LEFTSTICK] button release');
+});
+
+xbox.on('rightstickpress:release', function () {
+  console.log('[RIGHTSTICK] button release');
+});
+
 /* Buttons none events */
 
 xbox.on('a:none', function () {
@@ -310,6 +392,40 @@ xbox.on('leftstickpress:none', function () {
 
 xbox.on('rightstickpress:none', function () {
   console.log('The [RIGHTSTICK] button is released');
+});
+
+/* Stick release events */
+
+xbox.on('leftstickLeft:release', function () {
+  console.log('Released [LEFTSTICK] LEFT');
+});
+
+xbox.on('leftstickRight:release', function () {
+  console.log('Released [LEFTSTICK] RIGHT');
+});
+
+xbox.on('leftstickDown:release', function () {
+  console.log('Released [LEFTSTICK] DOWN');
+});
+
+xbox.on('leftstickUp:release', function () {
+  console.log('Released [LEFTSTICK] UP');
+});
+
+xbox.on('rightstickLeft:release', function () {
+  console.log('Released [RIGHTSTICK] LEFT');
+});
+
+xbox.on('rightstickRight:release', function () {
+  console.log('Released [RIGHTSTICK] RIGHT');
+});
+
+xbox.on('rightstickDown:release', function () {
+  console.log('Released [RIGHTSTICK] DOWN');
+});
+
+xbox.on('rightstickUp:release', function () {
+  console.log('Released [RIGHTSTICK] UP');
 });
 
 /* Sticks none events */
